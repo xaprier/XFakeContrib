@@ -1,0 +1,9 @@
+# Build Directories
+build*
+
+# Editor Environments
+.zed/
+.vscode/
+
+# Clang cache
+.cache/

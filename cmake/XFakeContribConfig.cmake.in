@@ -1,0 +1,16 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+find_dependency(Qt6 6.5 REQUIRED COMPONENTS
+  Core
+  Gui
+  Widgets
+  Sql
+  Qml
+  Quick
+  QuickWidgets
+  QuickControls2
+)
+
+include("${CMAKE_CURRENT_LIST_DIR}/XFakeContribTargets.cmake")
