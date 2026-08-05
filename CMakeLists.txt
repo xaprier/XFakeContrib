@@ -79,3 +79,13 @@ install(
         "${CMAKE_CURRENT_BINARY_DIR}/XFakeContribConfigVersion.cmake"
     DESTINATION "${XFAKECONTRIB_CMAKE_CONFIG_INSTALL_DIR}"
 )
+
+# compile_commands.json symlink to project root
+if(CMAKE_EXPORT_COMPILE_COMMANDS)
+    add_custom_target(link_compile_commands ALL
+        COMMAND ${CMAKE_COMMAND} -E create_symlink
+            ${CMAKE_BINARY_DIR}/compile_commands.json
+            ${CMAKE_SOURCE_DIR}/compile_commands.json
+        COMMENT "Linking compile_commands.json to project root"
+    )
+endif()

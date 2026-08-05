@@ -1,5 +1,6 @@
 # Build Directories
 build*
+compile_commands.json
 
 # Editor Environments
 .zed/
