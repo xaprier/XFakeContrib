@@ -1,0 +1,79 @@
+cmake_minimum_required(VERSION 3.10...3.20)
+
+project(
+    XQWidgetComposer
+    VERSION 0.1.0
+    DESCRIPTION "Qt Widget Composer"
+    HOMEPAGE_URL "https://github.com/xaprier/XQWidgetComposer"
+    LANGUAGES CXX)
+
+set(CMAKE_INCLUDE_CURRENT_DIR ON)
+
+set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS 1) # required for clangd analyzes
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
+
+file(GLOB_RECURSE CPP_FILES src/*.cpp)
+file(GLOB_RECURSE HPP_FILES include/*.hpp)
+file(GLOB_RECURSE TEST_FILES test/*)
+
+set(PROJECT_SOURCES
+    ${CPP_FILES}
+    ${HPP_FILES}
+)
+
+add_library(${PROJECT_NAME} SHARED ${PROJECT_SOURCES})
+
+add_executable(${PROJECT_NAME}_TEST ${TEST_FILES})
+
+set(INTERNAL_LIBRARIES
+)
+
+set(EXTERNAL_LIBRARIES
+    Qt${QT_VERSION_MAJOR}::Widgets
+)
+
+set(LIBRARIES
+    ${EXTERNAL_LIBRARIES}
+    ${INTERNAL_LIBRARIES}
+)
+
+target_link_libraries(${PROJECT_NAME} PRIVATE ${LIBRARIES})
+target_link_libraries(${PROJECT_NAME}_TEST PRIVATE ${PROJECT_NAME} ${LIBRARIES})
+
+target_include_directories(${PROJECT_NAME} PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include/${PROJECT_NAME}>
+)
+
+set_target_properties(${PROJECT_NAME} PROPERTIES
+    MACOSX_BUNDLE_GUI_IDENTIFIER https://xaprier.dev
+    MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
+    MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
+    MACOSX_BUNDLE TRUE
+    WIN32_EXECUTABLE TRUE
+)
+  
+# Installation rules
+install(TARGETS ${PROJECT_NAME}
+    EXPORT ${PROJECT_NAME}Targets
+    LIBRARY DESTINATION lib
+    ARCHIVE DESTINATION lib
+    RUNTIME DESTINATION .
+)
+
+if (NOT WIN32)
+    install(FILES ${HPP_FILES} DESTINATION include/${PROJECT_NAME})
+    install(EXPORT ${PROJECT_NAME}Targets
+        FILE ${PROJECT_NAME}Config.cmake
+        NAMESPACE ${PROJECT_NAME}::
+        DESTINATION lib/cmake/${PROJECT_NAME}
+    )
+endif()
