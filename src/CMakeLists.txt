@@ -5,7 +5,7 @@ function(xfakecontrib_configure_module_library target_name)
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
     )
 
-    target_compile_features(${target_name} PUBLIC cxx_std_17)
+    target_compile_features(${target_name} PUBLIC cxx_std_20)
 
     xfakecontrib_apply_compiler_options(${target_name})
 

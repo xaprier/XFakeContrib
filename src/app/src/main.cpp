@@ -1,9 +1,8 @@
-/// @file main.cpp — application entry point.
-#include <QCoreApplication>
 #include <QDebug>
+#include <QGuiApplication>
 
 int main(int argc, char* argv[]) {
-    QCoreApplication application(argc, argv);
+    QGuiApplication application(argc, argv);
     qDebug() << "Hello World!";
     return application.exec();
 }

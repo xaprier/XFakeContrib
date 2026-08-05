@@ -45,6 +45,9 @@ find_package(Qt6 REQUIRED COMPONENTS
     Multimedia
 )
 
+qt_policy(SET QTP0001 NEW)
+qt_policy(SET QTP0004 NEW)
+
 add_subdirectory(src)
 
 set(XFAKECONTRIB_CMAKE_CONFIG_INSTALL_DIR

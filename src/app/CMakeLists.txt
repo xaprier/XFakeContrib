@@ -28,6 +28,14 @@ add_executable(${XFAKECONTRIB_APP_TARGET}
     ${HPP_FILES}
 )
 
+qt_add_qml_module(${XFAKECONTRIB_APP_TARGET}
+    URI XFakeContrib
+    VERSION 1.0
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/qml/XFakeContrib
+    QML_FILES
+        ${XFAKECONTRIB_QML_FILES}
+)
+
 if(WIN32)
     target_sources(${XFAKECONTRIB_APP_TARGET}
         PRIVATE
@@ -47,6 +55,10 @@ target_include_directories(${XFAKECONTRIB_APP_TARGET}
 target_link_libraries(${XFAKECONTRIB_APP_TARGET}
     PRIVATE
         Qt6::Core
+        Qt6::Gui
+        Qt6::Qml
+        Qt6::Quick
+        Qt6::QuickControls2
 )
 
 xfakecontrib_apply_compiler_options(${XFAKECONTRIB_APP_TARGET})
@@ -54,7 +66,14 @@ xfakecontrib_apply_compiler_options(${XFAKECONTRIB_APP_TARGET})
 set_target_properties(${XFAKECONTRIB_APP_TARGET}
     PROPERTIES
         OUTPUT_NAME XFakeContrib
-)
+    )
+
+if(WIN32)
+    set_target_properties(${XFAKECONTRIB_APP_TARGET}
+        PROPERTIES
+            WIN32_EXECUTABLE ON
+    )
+endif()
 
 if(UNIX AND NOT APPLE)
     set_target_properties(${XFAKECONTRIB_APP_TARGET}
